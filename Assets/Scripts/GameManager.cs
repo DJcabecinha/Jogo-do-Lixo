@@ -6,63 +6,62 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public int pontuacao = 0;
-    public float totalTime;
-    public TextMeshProUGUI timerText;
-    public TextMeshProUGUI pontuacaoFinal;
-    public GameObject[] telas;
+    public int score = 0;
+    public float remainingTime;
+    public TextMeshProUGUI timerTextUI;
+    public TextMeshProUGUI finalScoreText;
+    public GameObject[] screens;
     public bool timerIsRunning;
-    private int pontuacaoMaxima;
-    public UISpawner spawner;
+    private int highScore;
+    public UISpawner uiSpawner;
 
     void Start()
     {
-        pontuacaoMaxima = PlayerPrefs.GetInt("PontuacaoMaxima");
-        totalTime = 121f;
+        highScore = PlayerPrefs.GetInt("PontuacaoMaxima");
+        remainingTime = 121f;
     }
 
     void Update()
     {
-        if (totalTime > 0)
+        if (remainingTime > 0)
         {
-            totalTime -= Time.deltaTime;
-            UpdateTimerDisplay();
+            remainingTime -= Time.deltaTime;
+            UpdateTimerUI();
         }
         else
         {
-            totalTime = 0;
+            remainingTime = 0;
             timerIsRunning = false;
-            telas[0].SetActive(false);
-            telas[1].SetActive(true);
-            pontuacaoFinal.text = "Pontuação Final: " + pontuacao;
-            if (pontuacaoMaxima < pontuacao)
+            screens[0].SetActive(false);
+            screens[1].SetActive(true);
+            finalScoreText.text = "Pontuação Final: " + score;
+            if (highScore < score)
             {
-                PlayerPrefs.SetInt("PontuacaoMaxima", pontuacao);
+                PlayerPrefs.SetInt("PontuacaoMaxima", score);
             }
-            spawner.DeletarObjetosSpawnados();
+            uiSpawner.ClearSpawnedObjects();
         }
     }
 
-    public void UpdateTimerDisplay()
+    public void UpdateTimerUI()
     {
-        TimeSpan time = TimeSpan.FromSeconds(totalTime);
-        timerText.text = "Tempo: " + time.ToString(@"mm\:ss");
+        TimeSpan time = TimeSpan.FromSeconds(remainingTime);
+        timerTextUI.text = "Tempo: " + time.ToString(@"mm\:ss");
     }
 
-    public void UpdatePontuacao(bool ponto)
+    public void UpdateScore(bool correct)
     {
-        if (ponto == true)
+        if (correct == true)
         {
-            pontuacao++;
+            score++;
         }
-        else if (ponto == false)
+        else if (correct == false)
         {
-            pontuacao--;
+            score--;
         }
     }
-    
 
-    public void MenuButton()
+    public void GoToMainMenu()
     {
         SceneManager.LoadScene("TelaInicial");
     }

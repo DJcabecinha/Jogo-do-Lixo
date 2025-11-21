@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09359956d1cfeae4e96fb106aee0fbbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  textMaxPoint: {fileID: 1426860667}
+  highScoreText: {fileID: 1426860667}
 --- !u!4 &93523729
 Transform:
   m_ObjectHideFlags: 0
@@ -752,7 +752,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 93523728}
         m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
-        m_MethodName: SairButton
+        m_MethodName: QuitGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1121,7 +1121,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 93523728}
         m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
-        m_MethodName: JogarButton
+        m_MethodName: PlayGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

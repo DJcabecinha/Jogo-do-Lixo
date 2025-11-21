@@ -4,21 +4,21 @@ using UnityEngine.SceneManagement;
 
 public class MenuManager : MonoBehaviour
 {
-    private int pontuacaoMaxima;
-    public TextMeshProUGUI textMaxPoint;
+    private int highScore;
+    public TextMeshProUGUI highScoreText;
 
     void Start()
     {
-        pontuacaoMaxima = PlayerPrefs.GetInt("PontuacaoMaxima");
-        textMaxPoint.text = "Pontuação Máxima: " + pontuacaoMaxima;
+        highScore = PlayerPrefs.GetInt("PontuacaoMaxima");
+        highScoreText.text = "Pontuação Máxima: " + highScore;
     }
 
-    public void JogarButton()
+    public void PlayGame()
     {
         SceneManager.LoadScene("Jogo");
     }
 
-    public void SairButton()
+    public void QuitGame()
     {
         Application.Quit();
     }

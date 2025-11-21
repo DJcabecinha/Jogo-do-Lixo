@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "Jogo do Lixo.sln"
+    "dotnet.defaultSolution": "Jogo-do-Lixo.sln"
 }

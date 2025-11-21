@@ -218,8 +218,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e49e2cb7b01d4f14688afb060eab5858, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tipoLixo: Papel
-  gameManager: {fileID: 1743896839}
+  acceptedTag: Papel
+  gameManagerRef: {fileID: 1743896839}
 --- !u!114 &92721785
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -433,8 +433,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e49e2cb7b01d4f14688afb060eab5858, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tipoLixo: Metal
-  gameManager: {fileID: 1743896839}
+  acceptedTag: Metal
+  gameManagerRef: {fileID: 1743896839}
 --- !u!114 &488162872
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -706,8 +706,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e49e2cb7b01d4f14688afb060eab5858, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tipoLixo: Organico
-  gameManager: {fileID: 1743896839}
+  acceptedTag: Organico
+  gameManagerRef: {fileID: 1743896839}
 --- !u!114 &560115891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1144,14 +1144,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e74ea59df4a58f4698af0c56d79e4ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  areaSpawn: {fileID: 731059247}
-  objetosReciclaveis:
+  spawnArea: {fileID: 731059247}
+  recyclablePrefabs:
   - {fileID: 7663760670718352783, guid: 60c65cf2094d2964aab5d02dc19b9812, type: 3}
   - {fileID: 3799205200322787258, guid: 2a6f46debeeff0d4398d74f62ffb1586, type: 3}
   - {fileID: 6976119567024611485, guid: 99cdd7a717e4b4647a996cd84e5a5e27, type: 3}
   - {fileID: 7755626574748096204, guid: 84d31c4f74db0f6448e5ac7d557fb8f5, type: 3}
   - {fileID: 6920316194976850375, guid: 22b08f58bb0aa5e479fccd9c287f3460, type: 3}
-  intervalo: 3
+  spawnInterval: 2
   canvas: {fileID: 1560154157}
 --- !u!1 &914854639
 GameObject:
@@ -1249,8 +1249,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e49e2cb7b01d4f14688afb060eab5858, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tipoLixo: Vidro
-  gameManager: {fileID: 1743896839}
+  acceptedTag: Vidro
+  gameManagerRef: {fileID: 1743896839}
 --- !u!114 &914854643
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1556,8 +1556,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e49e2cb7b01d4f14688afb060eab5858, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tipoLixo: Plastico
-  gameManager: {fileID: 1743896839}
+  acceptedTag: Plastico
+  gameManagerRef: {fileID: 1743896839}
 --- !u!114 &1593085339
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1815,7 +1815,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1743896839}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: MenuButton
+        m_MethodName: GoToMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1911,15 +1911,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db46a93a9e8845a4397857c03463bd54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pontuacao: 0
-  totalTime: 0
-  timerText: {fileID: 1634127547}
-  pontuacaoFinal: {fileID: 2114395657}
-  telas:
+  score: 0
+  remainingTime: 0
+  timerTextUI: {fileID: 1634127547}
+  finalScoreText: {fileID: 2114395657}
+  screens:
   - {fileID: 400859884}
   - {fileID: 2009043551}
-  timerIsRunning: 0
-  spawner: {fileID: 731059248}
+  timerIsRunning: 1
+  uiSpawner: {fileID: 731059248}
 --- !u!1 &1789376814
 GameObject:
   m_ObjectHideFlags: 0
