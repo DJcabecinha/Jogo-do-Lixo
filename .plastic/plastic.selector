@@ -1,0 +1,4 @@
+repository "Jogo do Lixo/Jogo do Lixo@4673320438572@cloud"
+  path "/"
+    br "/main"
+    co "/main"
